@@ -33,7 +33,7 @@ jobs:
           PY
 
       - name: Build debug APK
-        run: gradle :app:processDebugMainManifest --no-daemon --stacktrace --info
+        run: gradle --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
