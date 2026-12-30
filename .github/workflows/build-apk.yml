@@ -48,9 +48,9 @@ jobs:
               raise
           PY
 
-      - name: Build debug APK
-        run: gradle --no-daemon assembleDebug --stacktrace
-
+            - name: Build debug APK
+              run :
+             gradle :app:processDebugMainManifest --no-daemon --stacktrace --info
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
