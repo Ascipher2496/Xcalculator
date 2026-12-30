@@ -26,31 +26,15 @@ jobs:
 
       - name: Diagnose AndroidManifest XML
         run: |
-          echo "Checking actual Manifest file..."
-          pwd
-          ls -la app/src/main/
           python3 - <<'PY'
           import xml.etree.ElementTree as ET
-
-          path = "app/src/main/AndroidManifest.xml"
-
-          with open(path, "rb") as f:
-              data = f.read()
-
-          print("File size:", len(data))
-          print("First bytes:", repr(data[:100]))
-
-          try:
-              ET.parse(path)
-              print("SUCCESS: XML is valid!")
-          except ET.ParseError as e:
-              print("XML ERROR:", e)
-              raise
+          ET.parse("app/src/main/AndroidManifest.xml")
+          print("SUCCESS: XML is valid!")
           PY
 
-            - name: Build debug APK
-              run :
-             gradle :app:processDebugMainManifest --no-daemon --stacktrace --info
+      - name: Build debug APK
+        run: gradle :app:processDebugMainManifest --no-daemon --stacktrace --info
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
