@@ -39,7 +39,7 @@ class MainActivity : Activity() {
         }
 
         val header = TextView(this).apply {
-            text = "AHMAD CALCULATOR"
+            text = "Xix CALCULATOR"
             textSize = 17f
             setTextColor(blue)
             gravity = Gravity.CENTER
